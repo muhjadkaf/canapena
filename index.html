@@ -3,352 +3,261 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Yayasan Canapena — Dahsyatnya Sedekah Subuh &amp; Santunan Yatim</title>
-  <meta name="description" content="Yayasan Sosial Caruban Nagari Pawenang Asih (YASCANAPENA) Kota Cirebon. Santunan Untuk Mereka, Gerakan Maghrib Mengaji, dan Sedekah Subuh untuk anak yatim.">
-  <meta name="theme-color" content="#0b3b2e">
-  <meta property="og:title" content="Yayasan Canapena — Santunan Untuk Mereka">
-  <meta property="og:description" content="Amanahmu sudah sampai ke tangan yang tepat. Mari santuni yatim bersama Yayasan Canapena, Cirebon.">
+  <title>Canapena — Tunaikan Sedekah Dalam Satu Aplikasi</title>
+  <meta name="description" content="Yayasan Sosial Caruban Nagari Pawenang Asih (YASCANAPENA) Kota Cirebon. Sedekah Subuh, Santunan Untuk Mereka, Jumat Berkah, dan Gerakan Maghrib Mengaji.">
+  <meta name="theme-color" content="#00484C">
+  <meta property="og:title" content="Yayasan Canapena">
+  <meta property="og:description" content="Tunaikan sedekah dalam satu aplikasi. Bersedekah dan menyantuni yatim bersama Yayasan Canapena, Cirebon.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://canapena.lokal.or.id/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <a class="skip-link" href="#utama">Lewati ke konten</a>
-
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#beranda" aria-label="Yayasan Canapena, kembali ke beranda">
-        <img src="assets/favicon.svg" alt="" width="42" height="42">
-        <span>Canapena<small>Yayasan Sosial · Cirebon</small></span>
-      </a>
-
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu">
-        <span></span><span></span><span></span>
+<div class="app-shell">
+  <div class="phone">
+    <header class="app-header">
+      <button class="icon-btn" id="backBtn" type="button" aria-label="Kembali" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
       </button>
-
-      <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
-        <a href="#beranda">Beranda</a>
-        <a href="#tentang">Tentang</a>
-        <a href="#program">Program</a>
-        <a href="#santunan">Santunan</a>
-        <a href="#jumat-berkah">Jumat Berkah</a>
-        <a href="#sedekah">Sedekah</a>
-        <a href="#kontak">Kontak</a>
-        <a class="btn btn-sm btn-gold" href="#sedekah">Bersedekah</a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="utama">
-    <section class="hero" id="beranda">
-      <div class="ornament" aria-hidden="true"></div>
-      <div class="container hero-grid">
-        <div class="hero-copy reveal">
-          <span class="eyebrow">Yayasan Sosial Caruban Nagari Pawenang Asih</span>
-          <h1>Dahsyatnya <em>Sedekah Subuh</em></h1>
-          <p class="lead">Mari berbagi keberkahan di hari yang mulia ini. Sedekah kecil di pagi hari menjadi cahaya besar bagi anak-anak yang membutuhkan.</p>
-
-          <blockquote class="hadits">
-            <p>“Barangsiapa yang bersedekah di pagi hari, maka Allah akan menjauhkannya dari keburukan (bala) yang turun dari langit pada hari itu.”</p>
-          </blockquote>
-
-          <div class="hero-actions">
-            <a class="btn btn-gold" href="#sedekah">Bersedekah Sekarang <span aria-hidden="true">→</span></a>
-            <a class="btn btn-outline" href="#santunan">Lihat Santunan</a>
-          </div>
-        </div>
-
-        <div class="hero-art reveal" aria-hidden="true">
-          <div class="sunrise-card">
-            <svg viewBox="0 0 440 440" role="img" aria-label="Ilustrasi matahari terbit dengan hiasan geometris">
-              <defs>
-                <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#0b3b2e"/><stop offset="1" stop-color="#1e6b4f"/>
-                </linearGradient>
-                <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#f6d48a"/><stop offset="1" stop-color="#c98a2b"/>
-                </linearGradient>
-              </defs>
-              <rect x="0" y="0" width="440" height="440" rx="28" fill="url(#sky)"/>
-              <g fill="none" stroke="#e7c77a" stroke-width="1.2" opacity=".35">
-                <circle cx="220" cy="220" r="150"/><circle cx="220" cy="220" r="178"/>
-                <path d="M220 42v356M42 220h356M96 96l248 248M344 96L96 344"/>
-              </g>
-              <g stroke="#f6d48a" stroke-width="6" stroke-linecap="round" opacity=".75">
-                <path d="M220 56v34M220 350v34M56 220h34M350 220h34M104 104l24 24M312 312l24 24M336 104l-24 24M128 312l-24 24"/>
-              </g>
-              <circle cx="220" cy="238" r="86" fill="url(#sun)"/>
-              <path d="M60 300h320M90 330h260M120 360h200" stroke="#f6d48a" stroke-width="5" stroke-linecap="round" opacity=".5"/>
-              <path d="M220 110c-10-22 4-40 24-50-4 22-12 38-24 50Z" fill="#f6d48a" opacity=".9"/>
-              <circle cx="354" cy="92" r="5" fill="#f6d48a"/>
-              <circle cx="86" cy="150" r="4" fill="#f6d48a"/>
-            </svg>
-          </div>
-
-          <div class="art-card">
-            <span class="art-card-label">Sedekah &amp; Santunan · Canapena</span>
-            <p class="art-card-bank">Bank BJB</p>
-            <p class="art-card-number">0151.8092.94100</p>
-            <p class="art-card-note">a.n. YASCANAPENA</p>
-            <a class="art-card-link" href="#sedekah">Lihat cara bersedekah →</a>
-          </div>
-        </div>
+      <div class="header-title">
+        <strong id="headerTitle">Canapena</strong>
+        <small id="headerSubtitle">Tunaikan sedekah dalam satu aplikasi</small>
       </div>
-
-      <div class="container">
-        <div class="hero-strip reveal">
-          <span><strong>Program Utama</strong> Gerakan Maghrib Mengaji</span>
-          <span><strong>Campaign</strong> Santunan Untuk Mereka</span>
-          <span><strong>Program</strong> Jumat Berkah</span>
-          <span><strong>Berbasis di</strong> Kota Cirebon, Jawa Barat</span>
-          <span><strong>Terdaftar</strong> AHU-0008920.AH.01.04.TAHUN 2025</span>
-        </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="searchBtn" type="button" aria-label="Cari program">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        </button>
+        <a class="icon-btn" href="https://wa.me/6287886377779" target="_blank" rel="noopener" aria-label="Hubungi kami">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3 1-5a4 4 0 0 1-1-3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/></svg>
+        </a>
       </div>
-    </section>
+    </header>
 
-    <section class="section" id="tentang">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Profil Resmi</span>
-          <h2>Yayasan Canapena</h2>
-          <p>Yayasan Sosial Caruban Nagari Pawenang Asih (YASCANAPENA) Kota Cirebon, berkhidmat untuk masyarakat dengan fokus pada pendidikan, keagamaan, dan kesejahteraan anak.</p>
+    <main class="screen-area">
+      <!-- BERANDA -->
+      <section class="screen active" id="screen-beranda">
+        <div class="home-top">
+          <p class="greeting">Assalamu'alaikum, Orang Baik 👋</p>
+          <h1>Tunaikan Sedekah Dalam Satu Aplikasi.</h1>
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input id="campaignSearch" type="search" placeholder="Cari program sedekah..." autocomplete="off">
+          </label>
         </div>
 
-        <div class="profile-table reveal">
-          <div class="profile-head"><span>Keterangan</span><span>Informasi Resmi</span></div>
-          <div class="profile-row"><span>Nama Resmi Yayasan</span><strong>Yayasan Canapena (YASCANAPENA)</strong></div>
-          <div class="profile-row"><span>Jenis Lembaga</span><strong>Sosial</strong></div>
-          <div class="profile-row"><span>Nama Pemilik / Pendiri</span><strong>Yayasan Caruban Nagari Pawenang Asih</strong></div>
-          <div class="profile-row"><span>Nomor Pengesahan (AHU)</span><strong>NO. AHU-0008920.AH.01.04.TAHUN 2025</strong></div>
-          <div class="profile-row"><span>Rekening Resmi</span><strong>Bank BJB 0151.8092.94100 (a.n. YASCANAPENA)</strong></div>
-          <div class="profile-row"><span>Program Utama</span><strong>Gerakan Maghrib Mengaji</strong></div>
-          <div class="profile-row"><span>Kontak &amp; Email</span><strong>087886377779 (Dewi) · 08977777881 (Putra) · canapena47@gmail.com</strong></div>
-          <div class="profile-row"><span>Alamat</span><strong>Jalan Ahmad Yani Kp. Pegambiran RT 04 RW 10, Kelurahan Pegambiran, Lemahwungkuk, Kota Cirebon</strong></div>
-        </div>
-
-        <h3 class="subhead reveal">Pengurus Yayasan</h3>
-        <div class="people-grid">
-          <article class="person-card reveal"><span class="avatar">WF</span><span class="person-role">Pembina Yayasan</span><h4>Windy Faradilla S.E</h4></article>
-          <article class="person-card reveal"><span class="avatar">DA</span><span class="person-role">Ketua Yayasan Canapena</span><h4>Dewi Az-zahra (Jumaati)</h4></article>
-          <article class="person-card reveal"><span class="avatar">MP</span><span class="person-role">Sekretaris</span><h4>Muhamad Putra</h4></article>
-          <article class="person-card reveal"><span class="avatar">AK</span><span class="person-role">Bendahara</span><h4>Ana Khoirunnisa</h4></article>
-        </div>
-        <p class="section-note reveal">Penanggung jawab acara / contact person: Dewi Azzahra — 087886377779. Informasi santunan: Putra — 08977777881.</p>
-      </div>
-    </section>
-
-    <section class="section section-alt" id="program">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Program Kami</span>
-          <h2>Mengaji, berbagi, dan saling menjaga.</h2>
-          <p>Setiap kegiatan kami arahkan agar manfaatnya kembali ke masyarakat, terutama anak-anak yang membutuhkan pendampingan.</p>
-        </div>
-
-        <article class="featured-program reveal">
-          <div class="featured-icon" aria-hidden="true">◈</div>
-          <div>
-            <span class="tag">Program Utama</span>
-            <h3>Gerakan Maghrib Mengaji</h3>
-            <p>Kegiatan mengaji bersama selepas Maghrib yang membina anak-anak dan keluarga di lingkungan sekitar yayasan. Dukungan Anda membantu menyediakan tempat, alat, dan konsumsi bagi peserta.</p>
-            <a class="text-link" href="#sedekah">Dukung program ini →</a>
+        <div class="banner" id="banner">
+          <div class="banner-track" id="bannerTrack">
+            <article class="banner-slide slide-teal">
+              <span class="banner-tag">Sedekah Subuh</span>
+              <h2>Dahsyatnya Sedekah Subuh</h2>
+              <p>Berbagi keberkahan di pagi yang mulia.</p>
+              <button class="banner-link" type="button" data-go="screen-sedekah">Bersedekah →</button>
+            </article>
+            <article class="banner-slide slide-gold">
+              <span class="banner-tag">Campaign</span>
+              <h2>Santunan Untuk Mereka</h2>
+              <p>Amanahmu sampai ke tangan yang tepat.</p>
+              <button class="banner-link" type="button" data-open="santunan">Lihat program →</button>
+            </article>
+            <article class="banner-slide slide-green">
+              <span class="banner-tag">Program</span>
+              <h2>Jumat Berkah</h2>
+              <p>Hadirkan senyum, tumbuhkan harapan.</p>
+              <button class="banner-link" type="button" data-open="jumat">Lihat program →</button>
+            </article>
           </div>
-        </article>
-
-        <h3 class="subhead reveal">Campaign Kami</h3>
-        <!-- Diisi dari array `campaigns` di assets/script.js. -->
-        <div id="campaignGrid" class="campaign-grid"></div>
-        <p class="section-note reveal">Dokumentasi setiap campaign akan ditampilkan agar amanah donasi dapat dipantau bersama.</p>
-      </div>
-    </section>
-
-    <section class="section" id="santunan">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Campaign · Santunan Yatim</span>
-          <h2>Santunan Untuk Mereka</h2>
-          <p class="spotlight-lead">Amanahmu Sudah Sampai Ke Tangan Yang Tepat.</p>
-        </div>
-
-        <div class="spotlight-grid">
-          <div class="spotlight-copy reveal">
-            <p>Terima kasih, Orang Baik. Santunanmu membuat mereka tersenyum. Mereka pegang sendiri amplop dan bingkisannya — dengan nada haru dan bahagia yang tak bisa digantikan.</p>
-            <p>Yuk santuni lagi, biar makin banyak yang bahagia. Setiap bantuan yang kamu salurkan menjadi bingkisan, makanan, dan rasa aman untuk anak-anak yatim binaan kami.</p>
-            <blockquote class="doa-quote">
-              <p>“Menyantuni yatim, dekat dengan Rasulullah di surga.”</p>
-              <span>Amin, moga apa yang kita berikan bermanfaat bagi penerima dan juga bagi para donasi.</span>
-            </blockquote>
-            <div class="hero-actions">
-              <a class="btn btn-gold" href="#sedekah">Santuni Sekarang <span aria-hidden="true">→</span></a>
-              <a class="btn btn-outline-dark" href="https://wa.me/6287886377779" target="_blank" rel="noopener">Info: Dewi · 0878.8637.7779</a>
-            </div>
+          <div class="banner-dots" id="bannerDots">
+            <button type="button" class="dot active" data-index="0" aria-label="Slide 1"></button>
+            <button type="button" class="dot" data-index="1" aria-label="Slide 2"></button>
+            <button type="button" class="dot" data-index="2" aria-label="Slide 3"></button>
           </div>
-
-          <figure class="photo-frame reveal">
-            <img src="assets/santunan-mereka.jpg" alt="Anak-anak yatim menerima amplop dan bingkisan santunan dari Yayasan Canapena" loading="lazy" onerror="this.style.display='none'">
-            <div class="photo-fallback" aria-hidden="true">
-              <span class="fallback-ornament">✦</span>
-              <p>Dokumentasi Santunan</p>
-              <small>Yayasan Canapena · Cirebon</small>
-            </div>
-            <figcaption>Amanahmu sampai ke tangan yang tepat.</figcaption>
-          </figure>
         </div>
 
-        <h3 class="subhead reveal">Dokumentasi Kegiatan</h3>
+        <div class="chips" id="homeChips">
+          <button type="button" class="chip active" data-filter="semua">Semua</button>
+          <button type="button" class="chip" data-filter="Santunan Yatim">Santunan</button>
+          <button type="button" class="chip" data-filter="Jumat Berkah">Jumat Berkah</button>
+          <button type="button" class="chip" data-filter="Sedekah Subuh">Sedekah Subuh</button>
+        </div>
+
+        <div class="section-heading">
+          <h2>Program Pilihan</h2>
+          <button type="button" class="text-link" data-go="screen-program">Lihat semua</button>
+        </div>
+        <div class="card-list" id="homeCampaigns"></div>
+
+        <div class="hadits-card">
+          <span class="hadits-mark" aria-hidden="true">“</span>
+          <p>Barangsiapa yang bersedekah di pagi hari, maka Allah akan menjauhkannya dari keburukan yang turun dari langit pada hari itu.</p>
+          <small>Sedekah Subuh · Yayasan Canapena</small>
+        </div>
+
+        <button class="profile-teaser" type="button" data-go="screen-profil">
+          <span class="teaser-icon" aria-hidden="true">◈</span>
+          <span><strong>Yayasan Canapena</strong><small>YASCANAPENA · AHU-0008920.AH.01.04.TAHUN 2025</small></span>
+          <span class="teaser-arrow" aria-hidden="true">›</span>
+        </button>
+      </section>
+
+      <!-- PROGRAM -->
+      <section class="screen" id="screen-program">
+        <div class="screen-head">
+          <h1>Program &amp; Campaign</h1>
+          <p>Setiap bantuan diwujudkan dalam kegiatan nyata untuk anak yatim binaan kami.</p>
+        </div>
+        <label class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input id="programSearch" type="search" placeholder="Cari program..." autocomplete="off">
+        </label>
+        <div class="chips" id="programChips">
+          <button type="button" class="chip active" data-filter="semua">Semua</button>
+          <button type="button" class="chip" data-filter="Santunan Yatim">Santunan</button>
+          <button type="button" class="chip" data-filter="Jumat Berkah">Jumat Berkah</button>
+          <button type="button" class="chip" data-filter="Sedekah Subuh">Sedekah Subuh</button>
+          <button type="button" class="chip" data-filter="Pendidikan">Pendidikan</button>
+        </div>
+        <div class="card-list" id="programList"></div>
+
+        <div class="section-heading"><h2>Dokumentasi</h2></div>
         <div class="gallery-grid">
-          <figure class="gallery-item reveal">
+          <figure class="gallery-item">
             <img src="assets/santunan-1.jpg" alt="Kegiatan pembagian santunan Yayasan Canapena" loading="lazy" onerror="this.style.display='none'">
             <div class="gallery-fallback" aria-hidden="true">✦</div>
             <figcaption>Pembagian amplop &amp; bingkisan</figcaption>
           </figure>
-          <figure class="gallery-item reveal">
-            <img src="assets/santunan-2.jpg" alt="Anak-anak menerima bingkisan dari Yayasan Canapena" loading="lazy" onerror="this.style.display='none'">
+          <figure class="gallery-item">
+            <img src="assets/santunan-2.jpg" alt="Anak-anak menerima bingkisan" loading="lazy" onerror="this.style.display='none'">
             <div class="gallery-fallback" aria-hidden="true">✦</div>
             <figcaption>Senyum mereka, amanah kita</figcaption>
           </figure>
-          <figure class="gallery-item reveal">
-            <img src="assets/santunan-3.jpg" alt="Kegiatan santunan yatim bersama tim Canapena" loading="lazy" onerror="this.style.display='none'">
+          <figure class="gallery-item">
+            <img src="assets/santunan-3.jpg" alt="Kegiatan santunan bersama tim Canapena" loading="lazy" onerror="this.style.display='none'">
             <div class="gallery-fallback" aria-hidden="true">✦</div>
             <figcaption>Bersama tim Canapena</figcaption>
           </figure>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="section" id="jumat-berkah">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Program · Setiap Jumat</span>
-          <h2>Jumat Berkah, Hadirkan Senyum, Tumbuhkan Harapan 💙</h2>
-          <p>Mari berbagi kebahagiaan bersama anak-anak yatim binaan Yayasan Canapena. Sedikit kepedulian dari kita, bisa menjadi harapan besar bagi mereka. 🤲</p>
+      <!-- SEDEKAH -->
+      <section class="screen" id="screen-sedekah">
+        <div class="screen-head">
+          <h1>Sedekah &amp; Santunan</h1>
+          <p>Mari berbagi keberkahan di hari yang mulia ini.</p>
+        </div>
+        <div class="hadits-card strong">
+          <span class="hadits-mark" aria-hidden="true">“</span>
+          <p>Barangsiapa yang bersedekah di pagi hari, maka Allah akan menjauhkannya dari keburukan (bala) yang turun dari langit pada hari itu.</p>
+          <small>Menyantuni yatim, dekat dengan Rasulullah di surga.</small>
         </div>
 
-        <div class="jumat-grid">
-          <article class="jumat-card reveal">
-            <span class="jumat-icon" aria-hidden="true">✦</span>
-            <h3>Jumat Berkah</h3>
-            <p>Setiap hari Jumat, bantuan Anda diwujudkan dalam santunan, bingkisan, dan pendampingan untuk anak-anak yatim di Kota Cirebon.</p>
-            <p>Hadirkan senyum mereka dan tumbuhkan harapan baru lewat kepedulian yang sederhana namun terus berlanjut.</p>
-            <div class="hero-actions">
-              <a class="btn btn-gold" href="#sedekah">Salurkan Donasi →</a>
-              <a class="btn btn-outline-dark" href="https://wa.me/6287886377779" target="_blank" rel="noopener">Konfirmasi: Dewi</a>
-            </div>
-          </article>
+        <article class="bank-card">
+          <div class="bank-top"><span class="bank-logo">BJB</span><span class="tag">Rekening Resmi</span></div>
+          <p class="bank-label">Nomor Rekening</p>
+          <p class="bank-number">0151.8092.94100</p>
+          <button class="copy-btn" type="button" data-copy="0151809294100">Salin nomor rekening</button>
+          <p class="bank-holder">a.n. <strong>YASCANAPENA</strong></p>
+        </article>
 
-          <aside class="jumat-info reveal">
-            <h3>Informasi Donasi</h3>
-            <div class="jumat-info-row"><span>Bank</span><strong>BJB</strong></div>
-            <div class="jumat-info-row"><span>No. Rekening</span><strong>0151.8092.94100</strong></div>
-            <div class="jumat-info-row"><span>Atas nama</span><strong>YASCANAPENA</strong></div>
-            <div class="jumat-info-row"><span>Jadwal</span><strong>Setiap hari Jumat</strong></div>
-            <div class="jumat-info-row"><span>Konfirmasi</span><strong>Dewi 0878.8637.7779 · Putra 0897.7777.881</strong></div>
-            <p class="jumat-info-note">Gunakan hanya rekening resmi Yayasan Canapena di atas. Tidak ada kode unik atau rekening lain yang kami gunakan.</p>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-alt" id="sedekah">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Sedekah Subuh</span>
-          <h2>Mari berbagi keberkahan.</h2>
-          <p>Salurkan sedekah dan santunan Anda melalui rekening resmi yayasan, lalu konfirmasi kepada tim kami agar doa dan laporan sampai kepada Anda.</p>
+        <div class="section-heading"><h2>Cara Bersedekah</h2></div>
+        <div class="steps">
+          <div class="step"><span>1</span><div><strong>Transfer</strong><p>Kirim sedekah/santunan ke rekening BJB resmi di atas.</p></div></div>
+          <div class="step"><span>2</span><div><strong>Konfirmasi</strong><p>Kirim bukti transfer melalui WhatsApp tim Canapena.</p></div></div>
+          <div class="step"><span>3</span><div><strong>Amanah tersalurkan</strong><p>Bantuan menjadi amplop, bingkisan, dan pendampingan anak yatim.</p></div></div>
         </div>
 
-        <div class="donation-layout">
-          <article class="bank-card reveal">
-            <div class="bank-card-top">
-              <span class="bank-logo" aria-hidden="true">BJB</span>
-              <span class="tag">Rekening Resmi</span>
-            </div>
-            <p class="bank-label">Nomor Rekening</p>
-            <p class="bank-number" id="accountNumber">0151.8092.94100</p>
-            <button class="copy-btn" type="button" data-copy="0151809294100">Salin nomor rekening</button>
-            <p class="bank-holder">a.n. <strong>YASCANAPENA</strong></p>
-            <div class="bank-divider"></div>
-            <p class="bank-footnote">Gunakan hanya rekening yang tertera di halaman ini. Yayasan tidak meminta transfer ke rekening lain.</p>
-          </article>
+        <div class="section-heading"><h2>Konfirmasi Donasi</h2></div>
+        <div class="wa-list">
+          <a class="wa-btn" href="https://wa.me/6287886377779" target="_blank" rel="noopener"><strong>Dewi</strong><span>0878.8637.7779</span></a>
+          <a class="wa-btn outline" href="https://wa.me/628977777881" target="_blank" rel="noopener"><strong>Putra</strong><span>0897.7777.881</span></a>
+          <a class="wa-btn outline" href="https://wa.me/628773110897" target="_blank" rel="noopener"><strong>Alternatif</strong><span>0877.3110.897</span></a>
+        </div>
+        <p class="safety-note">Hanya transfer ke rekening resmi di atas. Tidak ada kode unik atau rekening lain yang kami gunakan.</p>
+      </section>
 
-          <div class="donation-steps">
-            <article class="step-card reveal">
-              <span class="step-num">1</span>
-              <div><h3>Transfer ke rekening resmi</h3><p>Transfer sejumlah nominal sedekah atau santunan ke Bank BJB 0151.8092.94100 atas nama YASCANAPENA.</p></div>
-            </article>
-            <article class="step-card reveal">
-              <span class="step-num">2</span>
-              <div><h3>Konfirmasi via WhatsApp</h3><p>Kirim bukti transfer dan doa Anda kepada tim Canapena agar tercatat dan dapat dilaporkan.</p></div>
-            </article>
-            <article class="step-card reveal">
-              <span class="step-num">3</span>
-              <div><h3>Amanah sampai ke tangan yang tepat</h3><p>Bantuan Anda menjadi amplop, bingkisan, dan pendampingan untuk anak-anak yatim binaan kami.</p></div>
-            </article>
+      <!-- PROFIL -->
+      <section class="screen" id="screen-profil">
+        <div class="screen-head">
+          <h1>Profil Yayasan</h1>
+          <p>Yayasan Sosial Caruban Nagari Pawenang Asih (YASCANAPENA) Kota Cirebon.</p>
+        </div>
+        <div class="profile-card">
+          <div class="profile-row"><span>Nama Resmi</span><strong>Yayasan Canapena (YASCANAPENA)</strong></div>
+          <div class="profile-row"><span>Jenis Lembaga</span><strong>Sosial</strong></div>
+          <div class="profile-row"><span>Pendiri</span><strong>Yayasan Caruban Nagari Pawenang Asih</strong></div>
+          <div class="profile-row"><span>Nomor AHU</span><strong>NO. AHU-0008920.AH.01.04.TAHUN 2025</strong></div>
+          <div class="profile-row"><span>Program Utama</span><strong>Gerakan Maghrib Mengaji</strong></div>
+          <div class="profile-row"><span>Rekening Resmi</span><strong>BJB 0151.8092.94100 (YASCANAPENA)</strong></div>
+        </div>
 
-            <div class="wa-group reveal">
-              <a class="btn btn-wa" href="https://wa.me/6287886377779" target="_blank" rel="noopener">Dewi · 0878.8637.7779</a>
-              <a class="btn btn-wa-outline" href="https://wa.me/628977777881" target="_blank" rel="noopener">Putra · 0897.7777.881</a>
-              <a class="btn btn-wa-outline" href="https://wa.me/628773110897" target="_blank" rel="noopener">Alternatif · 0877.3110.897</a>
-            </div>
+        <div class="section-heading"><h2>Pengurus Yayasan</h2></div>
+        <div class="people-grid">
+          <div class="person"><span class="avatar">WF</span><strong>Windy Faradilla S.E</strong><small>Pembina</small></div>
+          <div class="person"><span class="avatar">DA</span><strong>Dewi Az-zahra</strong><small>Ketua</small></div>
+          <div class="person"><span class="avatar">MP</span><strong>Muhamad Putra</strong><small>Sekretaris</small></div>
+          <div class="person"><span class="avatar">AK</span><strong>Ana Khoirunnisa</strong><small>Bendahara</small></div>
+        </div>
+
+        <div class="section-heading"><h2>Hubungi Kami</h2></div>
+        <a class="contact-row" href="mailto:canapena47@gmail.com"><span>✉</span><div><strong>Email Resmi</strong><small>canapena47@gmail.com</small></div><b>›</b></a>
+        <a class="contact-row" href="https://wa.me/6287886377779" target="_blank" rel="noopener"><span>☎</span><div><strong>WhatsApp</strong><small>Dewi 0878.8637.7779 · Putra 0897.7777.881</small></div><b>›</b></a>
+        <a class="contact-row" href="https://maps.app.goo.gl/5hAhdlSJ8R3YmDDg6" target="_blank" rel="noopener"><span>⌖</span><div><strong>Alamat</strong><small>Jl. Ahmad Yani Kp. Pegambiran RT 04 RW 10, Lemahwungkuk, Kota Cirebon</small></div><b>›</b></a>
+        <p class="footer-note">© <span id="year">2026</span> Yayasan Canapena · #Canapena #JumatBerkah #PeduliDanTerpercaya</p>
+      </section>
+
+      <!-- DETAIL PROGRAM -->
+      <section class="screen" id="screen-detail">
+        <div class="detail-hero">
+          <div class="photo-frame">
+            <img id="detailImage" src="assets/santunan-mereka.jpg" alt="Dokumentasi program Yayasan Canapena" loading="lazy" onerror="this.style.display='none'">
+            <div class="photo-fallback" aria-hidden="true"><span>✦</span><p>Dokumentasi Kegiatan</p><small>Yayasan Canapena · Cirebon</small></div>
+          </div>
+          <div class="detail-hero-actions">
+            <button type="button" class="round-btn" aria-label="Bagikan" id="shareBtn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5 8.6 10.5"/></svg>
+            </button>
+            <a class="round-btn" href="https://wa.me/6287886377779" target="_blank" rel="noopener" aria-label="Hubungi tim">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3 1-5a4 4 0 0 1-1-3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/></svg>
+            </a>
           </div>
         </div>
-
-        <div class="safety-note reveal">
-          <strong>Demi keamanan:</strong> hanya transfer ke rekening resmi di atas. Jika ada pihak yang meminta nominal tambahan, kode unik, atau rekening lain, jangan lakukan sebelum dikonfirmasi melalui nomor WhatsApp resmi kami.
+        <div class="detail-body">
+          <span class="tag" id="detailCategory"></span>
+          <h1 id="detailTitle"></h1>
+          <p class="detail-lead" id="detailSummary"></p>
+          <div class="detail-stat"><span>Amanah tersalurkan</span><strong>Setiap hari</strong></div>
+          <div class="progress"><span></span></div>
+          <h2>Tentang Program</h2>
+          <div class="detail-text" id="detailBody"></div>
+          <button type="button" class="text-link" id="readMoreBtn">Baca Selengkapnya</button>
+          <blockquote id="detailQuote"></blockquote>
+          <div class="detail-bank"><span>Bank BJB · 0151.8092.94100</span><strong>a.n. YASCANAPENA</strong></div>
         </div>
-      </div>
-    </section>
-
-    <section class="section" id="kontak">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Hubungi Kami</span>
-          <h2>Terhubung dengan Canapena.</h2>
-          <p>Untuk pertanyaan, konfirmasi donasi, atau kolaborasi program, silakan hubungi tim kami melalui kanal resmi berikut.</p>
+        <div class="detail-cta">
+          <button class="primary-btn" type="button" data-go="screen-sedekah">Sedekah Sekarang</button>
         </div>
+      </section>
+    </main>
 
-        <div class="contact-grid">
-          <a class="contact-card reveal" href="mailto:canapena47@gmail.com">
-            <span class="contact-icon" aria-hidden="true">✉</span>
-            <span class="contact-label">Email Resmi</span>
-            <strong>canapena47@gmail.com</strong>
-            <span class="contact-action">Kirim email →</span>
-          </a>
-          <a class="contact-card reveal" href="https://wa.me/6287886377779" target="_blank" rel="noopener">
-            <span class="contact-icon" aria-hidden="true">☎</span>
-            <span class="contact-label">WhatsApp / Telepon</span>
-            <strong>Dewi 0878.8637.7779 · Putra 0897.7777.881<br>Alternatif 0877.3110.897</strong>
-            <span class="contact-action">Chat tim kami →</span>
-          </a>
-          <a class="contact-card reveal" href="https://maps.app.goo.gl/5hAhdlSJ8R3YmDDg6" target="_blank" rel="noopener">
-            <span class="contact-icon" aria-hidden="true">⌖</span>
-            <span class="contact-label">Alamat Yayasan</span>
-            <strong>Jalan Ahmad Yani Kp. Pegambiran RT 04 RW 10, Kelurahan Pegambiran, Lemahwungkuk, Kota Cirebon</strong>
-            <span class="contact-action">Buka di Google Maps →</span>
-          </a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <strong>Yayasan Canapena</strong>
-        <p>Yayasan Sosial Caruban Nagari Pawenang Asih (YASCANAPENA) · Kota Cirebon</p>
-        <p class="footer-legal">AHU-0008920.AH.01.04.TAHUN 2025</p>
-      </div>
-      <div class="footer-right">
-        <p>#Canapena #JumatBerkah #SantunanUntukMereka #SedekahSubuh #PeduliDanTerpercaya</p>
-        <p>© <span id="year">2026</span> Yayasan Canapena.</p>
-      </div>
-    </div>
-  </footer>
-
-  <script src="assets/script.js" defer></script>
+    <nav class="bottom-nav" aria-label="Navigasi bawah">
+      <button type="button" class="nav-item active" data-go="screen-beranda">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Beranda</span>
+      </button>
+      <button type="button" class="nav-item" data-go="screen-program">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Program</span>
+      </button>
+      <button type="button" class="nav-item nav-center" data-go="screen-sedekah">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-4.8-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.2-8 11-8 11z"/></svg><span>Sedekah</span>
+      </button>
+      <button type="button" class="nav-item" data-go="screen-profil">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Profil</span>
+      </button>
+    </nav>
+  </div>
+</div>
+<script src="assets/script.js" defer></script>
 </body>
 </html>

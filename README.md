@@ -1,11 +1,11 @@
-# Yayasan Canapena — Website
+# Yayasan Canapena — Website bergaya aplikasi
 
 Website statis Yayasan Sosial Caruban Nagari Pawenang Asih (YASCANAPENA) Kota Cirebon.
-Ditayangkan di **https://canapena.lokal.or.id/** melalui GitHub Pages (alternatif: `https://muhjadkaf.github.io/canapena/`).
+Tampilan dirancang menyerupai aplikasi SATUWAKAF: lebar 480px, font Exo, tema hijau-teal + emas, kartu program, banner, dan navigasi bawah.
+
+Live: **https://canapena.lokal.or.id/** (GitHub Pages: `https://muhjadkaf.github.io/canapena/`)
 
 ## Sumber data
-
-Profil, pengurus, rekening, dan kontak diambil dari dokumen profil resmi dan materi campaign yang diberikan:
 
 - Nama resmi: Yayasan Canapena (YASCANAPENA)
 - Nomor pengesahan: AHU-0008920.AH.01.04.TAHUN 2025
@@ -17,47 +17,36 @@ Profil, pengurus, rekening, dan kontak diambil dari dokumen profil resmi dan mat
 - WhatsApp: Dewi 087886377779 · Putra 08977777881 · alternatif 08773110897
 - Alamat: Jalan Ahmad Yani Kp. Pegambiran RT 04 RW 10, Kelurahan Pegambiran, Lemahwungkuk, Kota Cirebon
 
-Tema visual “Dahsyatnya Sedekah Subuh” terinspirasi dari campaign Dana Mustadhafin.
-**Link donasi, rekening BCA/Mandiri, kode unik 023, dan kontak Dana Mustadhafin tidak dipakai** — program Jumat Berkah memakai rekening BJB dan WhatsApp resmi Canapena.
+Materi dari Dana Mustadhafin hanya dipakai sebagai inspirasi gaya. Link donasi, rekening BCA/Mandiri, kode unik, dan kontak Dana Mustadhafin **tidak digunakan**.
 
 ## Struktur file
 
-- `index.html` — seluruh konten halaman, termasuk sorotan campaign dan galeri foto.
-- `assets/style.css` — gaya hijau-emas, termasuk tampilan galeri.
-- `assets/script.js` — daftar campaign, menu mobile, tombol salin, animasi.
+- `index.html` — empat layar (Beranda, Program, Sedekah, Profil) + layar detail program.
+- `assets/style.css` — gaya mobile-app, kartu, banner, navigasi bawah.
+- `assets/script.js` — data campaign, filter, pencarian, carousel, detail, tombol salin.
 - `assets/favicon.svg` — ikon situs.
 - `CNAME` — domain kustom GitHub Pages.
 - `.nojekyll` — memastikan aset disajikan apa adanya.
 
-## Menambahkan foto campaign
+## Fitur
 
-Foto yang dikirim lewat chat tidak tersedia sebagai file lokal, jadi saat ini slot foto menampilkan placeholder bermotif.
-Untuk menampilkan foto asli, simpan file dengan nama berikut di folder `assets/`, lalu push ke `main`:
+- Navigasi bawah untuk berpindah layar tanpa reload.
+- Banner otomatis dengan tiga program unggulan.
+- Filter kategori dan pencarian campaign.
+- Detail program dengan tombol “Baca Selengkapnya”, tombol bagikan, dan CTA sedekah.
+- Tombol salin nomor rekening BJB.
+
+## Menambahkan foto
+
+Foto dari chat belum tersedia sebagai file, jadi kartu dan galeri memakai placeholder bermotif.
+Simpan file berikut di folder `assets/` lalu push ke `main` agar foto tampil otomatis:
 
 | File | Digunakan di |
 | --- | --- |
-| `assets/santunan-mereka.jpg` | Foto utama campaign “Santunan Untuk Mereka” |
-| `assets/santunan-1.jpg` | Galeri kegiatan #1 |
-| `assets/santunan-2.jpg` | Galeri kegiatan #2 |
-| `assets/santunan-3.jpg` | Galeri kegiatan #3 |
-
-Jika ingin format lain (PNG/WebP), ubah ekstensi pada atribut `src` di `index.html`.
-Halaman akan otomatis memakai foto begitu file tersedia; placeholder hanya muncul jika file belum ada.
-
-## Memperbarui campaign
-
-Edit array `campaigns` di bagian atas `assets/script.js`:
-
-```js
-{
-  category: "Santunan Yatim",
-  title: "Santunan Untuk Mereka",
-  summary: "Ringkasan campaign.",
-  target: "BJB 0151.8092.94100",
-  status: "Berjalan",
-  sample: false
-}
-```
+| `assets/santunan-mereka.jpg` | Foto utama campaign Santunan Untuk Mereka |
+| `assets/santunan-1.jpg` | Galeri / foto campaign Sedekah Subuh |
+| `assets/santunan-2.jpg` | Galeri / foto Jumat Berkah |
+| `assets/santunan-3.jpg` | Galeri / foto Gerakan Maghrib Mengaji |
 
 ## Deploy
 
@@ -65,4 +54,4 @@ Push ke branch `main` otomatis menerbitkan ke GitHub Pages. Tidak ada proses bui
 
 ## Keamanan
 
-Token GitHub dan Cloudflare yang pernah dibagikan di chat sebaiknya dicabut/dirotate setelah pekerjaan selesai.
+Token GitHub dan Cloudflare yang pernah dibagikan di chat sebaiknya dicabut/dirotase setelah pekerjaan selesai.

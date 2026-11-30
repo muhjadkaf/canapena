@@ -1,110 +1,201 @@
-// Campaign yayasan. Program utama "Gerakan Maghrib Mengaji" dan sorotan
-// "Santunan Untuk Mereka" juga ditampilkan langsung di index.html.
 const campaigns = [
   {
+    id: "santunan",
     category: "Santunan Yatim",
     title: "Santunan Untuk Mereka",
-    summary: "Amanahmu sudah sampai ke tangan yang tepat. Santunanmu membuat mereka tersenyum — mereka pegang sendiri amplop dan bingkisannya.",
-    target: "BJB 0151.8092.94100",
-    status: "Berjalan",
-    sample: false
+    summary: "Amanahmu sudah sampai ke tangan yang tepat. Santunanmu membuat mereka tersenyum.",
+    body: "Terima kasih, Orang Baik. Santunanmu membuat mereka tersenyum. Mereka pegang sendiri amplop dan bingkisannya — dengan haru dan bahagia yang tak bisa digantikan. Yuk santuni lagi, biar makin banyak yang bahagia. Setiap bantuan menjadi amplop, bingkisan, makanan, dan rasa aman bagi anak-anak yatim binaan Yayasan Canapena di Kota Cirebon.",
+    quote: "Menyantuni yatim, dekat dengan Rasulullah di surga. Amin, moga apa yang kita berikan bermanfaat bagi penerima dan juga bagi para donasi.",
+    image: "assets/santunan-mereka.jpg"
   },
   {
+    id: "subuh",
     category: "Sedekah Subuh",
-    title: "Berbagi di Pagi yang Mulia",
-    summary: "Barangsiapa yang bersedekah di pagi hari, maka Allah akan menjauhkannya dari keburukan yang turun dari langit pada hari itu.",
-    target: "Setiap pagi",
-    status: "Berjalan",
-    sample: false
+    title: "Dahsyatnya Sedekah Subuh",
+    summary: "Mari berbagi keberkahan di hari yang mulia ini.",
+    body: "Barangsiapa yang bersedekah di pagi hari, maka Allah akan menjauhkannya dari keburukan (bala) yang turun dari langit pada hari itu. Sedekah kecil di pagi hari menjadi cahaya besar bagi anak-anak yang membutuhkan. Salurkan sedekah Anda melalui rekening resmi Bank BJB Yayasan Canapena, lalu konfirmasi melalui WhatsApp tim kami.",
+    quote: "Mari berbagi keberkahan di hari yang mulia ini.",
+    image: "assets/santunan-1.jpg"
   },
   {
+    id: "jumat",
     category: "Jumat Berkah",
     title: "Jumat Berkah, Hadirkan Senyum, Tumbuhkan Harapan",
-    summary: "Mari berbagi kebahagiaan bersama anak-anak yatim binaan Yayasan Canapena. Sedikit kepedulian dari kita, bisa menjadi harapan besar bagi mereka.",
-    target: "Setiap hari Jumat",
-    status: "Berjalan",
-    sample: false
+    summary: "Sedikit kepedulian dari kita, bisa menjadi harapan besar bagi mereka.",
+    body: "Mari berbagi kebahagiaan bersama anak-anak yatim binaan Yayasan Canapena melalui Program Jumat Berkah. Setiap hari Jumat, bantuan Anda diwujudkan dalam santunan, bingkisan, dan pendampingan. Hadirkan senyum mereka dan tumbuhkan harapan baru lewat kepedulian yang sederhana namun terus berlanjut.",
+    quote: "#JumatBerkah #PeduliYatim #Canapena #PeduliDanTerpercaya",
+    image: "assets/santunan-2.jpg"
+  },
+  {
+    id: "maghrib",
+    category: "Pendidikan",
+    title: "Gerakan Maghrib Mengaji",
+    summary: "Program utama yayasan: mengaji bersama selepas Maghrib untuk anak dan keluarga.",
+    body: "Kegiatan mengaji bersama selepas Maghrib yang membina anak-anak dan keluarga di lingkungan sekitar yayasan. Dukungan Anda membantu menyediakan tempat, alat, dan konsumsi bagi peserta, serta pendampingan berkelanjutan bagi anak-anak yatim binaan kami.",
+    quote: "Mengaji, berbagi, dan saling menjaga.",
+    image: "assets/santunan-3.jpg"
   }
 ];
 
-function renderCampaigns() {
-  const grid = document.getElementById("campaignGrid");
-  if (!grid) return;
+const screenInfo = {
+  "screen-beranda": ["Canapena", "Tunaikan sedekah dalam satu aplikasi"],
+  "screen-program": ["Program & Campaign", "Pilih kepedulian yang dekat di hati Anda"],
+  "screen-sedekah": ["Sedekah & Santunan", "BJB 0151.8092.94100 · YASCANAPENA"],
+  "screen-profil": ["Profil Yayasan", "YASCANAPENA · Kota Cirebon"],
+  "screen-detail": ["Detail Program", "Yayasan Canapena"]
+};
 
-  grid.innerHTML = campaigns.map((item) => `
-    <article class="card campaign-card reveal">
-      <div class="campaign-top">
-        <span class="tag">${item.category}</span>
-        ${item.sample ? '<span class="tag tag-sample">Contoh</span>' : ""}
+let currentScreen = "screen-beranda";
+let previousScreen = "screen-beranda";
+let activeFilter = "semua";
+let bannerIndex = 0;
+
+function cardMarkup(item) {
+  return `
+    <button class="campaign-card" type="button" data-open="${item.id}">
+      <div class="card-image">
+        <img src="${item.image}" alt="Dokumentasi ${item.title}" loading="lazy" onerror="this.style.display='none'">
+        <div class="image-fallback" aria-hidden="true"><span>✦</span><small>Canapena · Cirebon</small></div>
       </div>
-      <h3>${item.title}</h3>
-      <p>${item.summary}</p>
-      <div class="campaign-meta">
-        <span>${item.target}</span>
-        <span>${item.status}</span>
+      <div class="card-body">
+        <span class="card-tag">${item.category}</span>
+        <h3>${item.title}</h3>
+        <p>${item.summary}</p>
+        <div class="card-foot"><span>BJB 0151.8092.94100</span><b>›</b></div>
       </div>
-      <a class="campaign-link" href="#sedekah">Dukung program ini →</a>
-    </article>
-  `).join("");
+    </button>
+  `;
 }
 
-function setupNav() {
-  const toggle = document.querySelector(".nav-toggle");
-  const nav = document.getElementById("site-nav");
-  if (!toggle || !nav) return;
+function filteredCampaigns(query) {
+  const q = (query || "").trim().toLowerCase();
+  return campaigns.filter((item) => {
+    const matchFilter = activeFilter === "semua" || item.category === activeFilter;
+    const matchQuery = !q || (item.title + " " + item.summary + " " + item.category).toLowerCase().includes(q);
+    return matchFilter && matchQuery;
+  });
+}
 
-  toggle.addEventListener("click", () => {
-    const open = nav.classList.toggle("open");
-    toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
+function renderCards() {
+  const homeQuery = document.getElementById("campaignSearch")?.value || "";
+  const programQuery = document.getElementById("programSearch")?.value || "";
+  const home = document.getElementById("homeCampaigns");
+  const program = document.getElementById("programList");
+  if (home) home.innerHTML = filteredCampaigns(homeQuery).slice(0, 3).map(cardMarkup).join("");
+  if (program) program.innerHTML = filteredCampaigns(programQuery).map(cardMarkup).join("");
+}
+
+function showScreen(id) {
+  const target = document.getElementById(id);
+  if (!target) return;
+  if (currentScreen !== id && id !== "screen-detail") previousScreen = id;
+
+  document.querySelectorAll(".screen").forEach((screen) => {
+    screen.classList.toggle("active", screen.id === id);
+  });
+  document.querySelectorAll(".nav-item").forEach((item) => {
+    item.classList.toggle("active", item.getAttribute("data-go") === id);
   });
 
-  nav.addEventListener("click", (event) => {
-    if (event.target.closest("a")) {
-      nav.classList.remove("open");
-      toggle.setAttribute("aria-expanded", "false");
-      toggle.setAttribute("aria-label", "Buka menu");
+  const info = screenInfo[id] || screenInfo["screen-beranda"];
+  document.getElementById("headerTitle").textContent = info[0];
+  document.getElementById("headerSubtitle").textContent = info[1];
+  document.getElementById("backBtn").hidden = id !== "screen-detail";
+  currentScreen = id;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function openCampaign(id) {
+  const item = campaigns.find((campaign) => campaign.id === id);
+  if (!item) return;
+  document.getElementById("detailCategory").textContent = item.category;
+  document.getElementById("detailTitle").textContent = item.title;
+  document.getElementById("detailSummary").textContent = item.summary;
+  document.getElementById("detailBody").textContent = item.body;
+  document.getElementById("detailQuote").textContent = item.quote;
+  document.getElementById("detailImage").src = item.image;
+  document.getElementById("detailImage").style.display = "block";
+  document.getElementById("detailBody").classList.remove("expanded");
+  document.getElementById("readMoreBtn").textContent = "Baca Selengkapnya";
+  showScreen("screen-detail");
+}
+
+function setupChips() {
+  document.querySelectorAll(".chips").forEach((group) => {
+    group.addEventListener("click", (event) => {
+      const chip = event.target.closest(".chip");
+      if (!chip) return;
+      activeFilter = chip.getAttribute("data-filter");
+      document.querySelectorAll(".chip").forEach((button) => {
+        button.classList.toggle("active", button === chip);
+      });
+      renderCards();
+    });
+  });
+}
+
+function setupBanner() {
+  const track = document.getElementById("bannerTrack");
+  const dots = document.querySelectorAll("#bannerDots .dot");
+  if (!track) return;
+  const update = () => {
+    track.style.transform = `translateX(-${bannerIndex * 100}%)`;
+    dots.forEach((dot, index) => dot.classList.toggle("active", index === bannerIndex));
+  };
+  dots.forEach((dot) => {
+    dot.addEventListener("click", () => {
+      bannerIndex = Number(dot.getAttribute("data-index"));
+      update();
+    });
+  });
+  window.setInterval(() => {
+    bannerIndex = (bannerIndex + 1) % 3;
+    update();
+  }, 5000);
+}
+
+function setupDelegatedClicks() {
+  document.addEventListener("click", (event) => {
+    const go = event.target.closest("[data-go]");
+    if (go) { showScreen(go.getAttribute("data-go")); return; }
+    const open = event.target.closest("[data-open]");
+    if (open) { openCampaign(open.getAttribute("data-open")); return; }
+    const copy = event.target.closest("[data-copy]");
+    if (copy) {
+      const original = copy.textContent;
+      navigator.clipboard?.writeText(copy.getAttribute("data-copy")).then(
+        () => { copy.textContent = "Tersalin ✓"; window.setTimeout(() => { copy.textContent = original; }, 2000); },
+        () => { copy.textContent = "0151809294100"; window.setTimeout(() => { copy.textContent = original; }, 2000); }
+      );
     }
   });
 }
 
-function setupCopyButtons() {
-  document.querySelectorAll("[data-copy]").forEach((button) => {
-    button.addEventListener("click", async () => {
-      const value = button.getAttribute("data-copy");
-      const original = button.textContent;
-      try {
-        await navigator.clipboard.writeText(value);
-        button.textContent = "Tersalin ✓";
-      } catch {
-        button.textContent = "Salin: " + value;
-      }
-      window.setTimeout(() => { button.textContent = original; }, 2200);
-    });
+function setupMisc() {
+  document.getElementById("backBtn")?.addEventListener("click", () => showScreen(previousScreen));
+  document.getElementById("searchBtn")?.addEventListener("click", () => document.getElementById("campaignSearch")?.focus());
+  document.getElementById("campaignSearch")?.addEventListener("input", renderCards);
+  document.getElementById("programSearch")?.addEventListener("input", renderCards);
+  document.getElementById("readMoreBtn")?.addEventListener("click", (event) => {
+    const body = document.getElementById("detailBody");
+    const expanded = body.classList.toggle("expanded");
+    event.currentTarget.textContent = expanded ? "Tutup" : "Baca Selengkapnya";
   });
+  document.getElementById("shareBtn")?.addEventListener("click", async () => {
+    const data = { title: "Yayasan Canapena", text: "Tunaikan sedekah dalam satu aplikasi.", url: window.location.href };
+    if (navigator.share) {
+      try { await navigator.share(data); } catch { /* dibatalkan */ }
+    } else if (navigator.clipboard) {
+      await navigator.clipboard.writeText(window.location.href);
+      event.currentTarget?.setAttribute("aria-label", "Tautan tersalin");
+    }
+  });
+  const year = document.getElementById("year");
+  if (year) year.textContent = String(new Date().getFullYear());
 }
 
-function setupReveal() {
-  const items = document.querySelectorAll(".reveal");
-  if (!("IntersectionObserver" in window)) {
-    items.forEach((item) => item.classList.add("is-visible"));
-    return;
-  }
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-  items.forEach((item) => observer.observe(item));
-}
-
-renderCampaigns();
-setupNav();
-setupCopyButtons();
-setupReveal();
-
-const year = document.getElementById("year");
-if (year) year.textContent = String(new Date().getFullYear());
+renderCards();
+setupChips();
+setupBanner();
+setupDelegatedClicks();
+setupMisc();
