@@ -1,5 +1,5 @@
-// Data campaign. Ganti seluruh isi array ini dengan campaign asli setelah contoh dikirim.
-// Format setiap item: { category, title, summary, target, status, sample }
+// Campaign tambahan. Program utama "Gerakan Maghrib Mengaji" ditampilkan langsung di index.html.
+// Ganti array ini dengan campaign resmi setelah data dikirim.
 const campaigns = [
   {
     category: "Pendidikan",
@@ -10,16 +10,8 @@ const campaigns = [
     sample: true
   },
   {
-    category: "Kesehatan",
-    title: "Contoh Campaign 2",
-    summary: "Isi dengan ringkasan singkat campaign: kebutuhan apa yang dipenuhi, siapa yang terbantu, dan seperti apa dampaknya.",
-    target: "Target: menyesuaikan",
-    status: "Akan diumumkan",
-    sample: true
-  },
-  {
     category: "Kesejahteraan",
-    title: "Contoh Campaign 3",
+    title: "Contoh Campaign 2",
     summary: "Isi dengan ringkasan singkat campaign: kebutuhan apa yang dipenuhi, siapa yang terbantu, dan seperti apa dampaknya.",
     target: "Target: menyesuaikan",
     status: "Akan diumumkan",
@@ -43,7 +35,7 @@ function renderCampaigns() {
         <span>${item.target}</span>
         <span>${item.status}</span>
       </div>
-      <a class="campaign-link" href="#donasi">Dukung program ini →</a>
+      <a class="campaign-link" href="#sedekah">Dukung program ini →</a>
     </article>
   `).join("");
 }
@@ -68,6 +60,22 @@ function setupNav() {
   });
 }
 
+function setupCopyButtons() {
+  document.querySelectorAll("[data-copy]").forEach((button) => {
+    button.addEventListener("click", async () => {
+      const value = button.getAttribute("data-copy");
+      const original = button.textContent;
+      try {
+        await navigator.clipboard.writeText(value);
+        button.textContent = "Tersalin ✓";
+      } catch {
+        button.textContent = "Salin: " + value;
+      }
+      window.setTimeout(() => { button.textContent = original; }, 2200);
+    });
+  });
+}
+
 function setupReveal() {
   const items = document.querySelectorAll(".reveal");
   if (!("IntersectionObserver" in window)) {
@@ -87,6 +95,7 @@ function setupReveal() {
 
 renderCampaigns();
 setupNav();
+setupCopyButtons();
 setupReveal();
 
 const year = document.getElementById("year");
