@@ -1,21 +1,21 @@
-// Campaign tambahan. Program utama "Gerakan Maghrib Mengaji" ditampilkan langsung di index.html.
-// Ganti array ini dengan campaign resmi setelah data dikirim.
+// Campaign yayasan. Program utama "Gerakan Maghrib Mengaji" dan sorotan
+// "Santunan Untuk Mereka" juga ditampilkan langsung di index.html.
 const campaigns = [
   {
-    category: "Pendidikan",
-    title: "Contoh Campaign 1",
-    summary: "Isi dengan ringkasan singkat campaign: kebutuhan apa yang dipenuhi, siapa yang terbantu, dan seperti apa dampaknya.",
-    target: "Target: menyesuaikan",
-    status: "Akan diumumkan",
-    sample: true
+    category: "Santunan Yatim",
+    title: "Santunan Untuk Mereka",
+    summary: "Amanahmu sudah sampai ke tangan yang tepat. Santunanmu membuat mereka tersenyum — mereka pegang sendiri amplop dan bingkisannya.",
+    target: "BJB 0151.8092.94100",
+    status: "Berjalan",
+    sample: false
   },
   {
-    category: "Kesejahteraan",
-    title: "Contoh Campaign 2",
-    summary: "Isi dengan ringkasan singkat campaign: kebutuhan apa yang dipenuhi, siapa yang terbantu, dan seperti apa dampaknya.",
-    target: "Target: menyesuaikan",
-    status: "Akan diumumkan",
-    sample: true
+    category: "Sedekah Subuh",
+    title: "Berbagi di Pagi yang Mulia",
+    summary: "Barangsiapa yang bersedekah di pagi hari, maka Allah akan menjauhkannya dari keburukan yang turun dari langit pada hari itu.",
+    target: "Setiap pagi",
+    status: "Berjalan",
+    sample: false
   }
 ];
 
