@@ -11,13 +11,14 @@ Profil, pengurus, rekening, dan kontak diambil dari dokumen profil resmi dan mat
 - Nomor pengesahan: AHU-0008920.AH.01.04.TAHUN 2025
 - Rekening resmi: Bank BJB 0151.8092.94100 (a.n. YASCANAPENA)
 - Program utama: Gerakan Maghrib Mengaji
+- Program: Jumat Berkah — “Hadirkan Senyum, Tumbuhkan Harapan”
 - Campaign: Santunan Untuk Mereka — “Amanahmu Sudah Sampai Ke Tangan Yang Tepat.”
 - Email: canapena47@gmail.com
 - WhatsApp: Dewi 087886377779 · Putra 08977777881 · alternatif 08773110897
 - Alamat: Jalan Ahmad Yani Kp. Pegambiran RT 04 RW 10, Kelurahan Pegambiran, Lemahwungkuk, Kota Cirebon
 
 Tema visual “Dahsyatnya Sedekah Subuh” terinspirasi dari campaign Dana Mustadhafin.
-**Rekening, kode unik, dan kontak Dana Mustadhafin tidak dipakai** — site ini hanya memakai data resmi Canapena.
+**Link donasi, rekening BCA/Mandiri, kode unik 023, dan kontak Dana Mustadhafin tidak dipakai** — program Jumat Berkah memakai rekening BJB dan WhatsApp resmi Canapena.
 
 ## Struktur file
 

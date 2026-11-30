@@ -16,6 +16,14 @@ const campaigns = [
     target: "Setiap pagi",
     status: "Berjalan",
     sample: false
+  },
+  {
+    category: "Jumat Berkah",
+    title: "Jumat Berkah, Hadirkan Senyum, Tumbuhkan Harapan",
+    summary: "Mari berbagi kebahagiaan bersama anak-anak yatim binaan Yayasan Canapena. Sedikit kepedulian dari kita, bisa menjadi harapan besar bagi mereka.",
+    target: "Setiap hari Jumat",
+    status: "Berjalan",
+    sample: false
   }
 ];
 
