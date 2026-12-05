@@ -36,18 +36,17 @@ Materi dari Dana Mustadhafin hanya dipakai sebagai inspirasi gaya. Link donasi, 
 - Detail program dengan tombol “Baca Selengkapnya”, tombol bagikan, dan CTA sedekah.
 - Tombol salin nomor rekening BJB.
 
-## Menambahkan foto
+## Foto program
 
-Foto dari chat belum tersedia sebagai file, jadi kartu dan galeri memakai placeholder bermotif.
-Simpan file berikut di folder `assets/` lalu push ke `main` agar foto tampil otomatis:
+Foto diambil dari arsip kegiatan yayasan pada branch `muhjadkaf-foto` (30 foto asli) dan disalin ke `assets/` agar tiap program punya gambar sendiri:
 
-| File | Digunakan di |
-| --- | --- |
-| `assets/santunan-mereka.jpg` | Foto utama campaign Santunan Untuk Mereka |
-| `assets/santunan-1.jpg` | Galeri / foto campaign Sedekah Subuh |
-| `assets/santunan-2.jpg` | Galeri / foto Jumat Berkah |
-| `assets/santunan-3.jpg` | Galeri / foto Gerakan Maghrib Mengaji |
-| `assets/qris.jpg` | Kartu QRIS di layar Sedekah (NMID ID1026497570667) |
+| File | Isi foto | Digunakan di |
+| --- | --- | --- |
+| `assets/santunan-mereka.jpg` | Kunjungan rumah: bingkisan diserahkan ke ibu dan anak berkebutuhan khusus | Kartu & detail Santunan Untuk Mereka |
+| `assets/santunan-1.jpg` | Anak-anak membaca buku di tikar pada kegiatan pagi | Kartu Sedekah Subuh & galeri |
+| `assets/santunan-2.jpg` | Makan gratis Jumat Berkah di kolong flyover depan Rumah Makan Dewi Az Zahra | Kartu Jumat Berkah & galeri |
+| `assets/santunan-3.jpg` | Anak-anak mengaji bersama di Sekretariat YASCANAPENA | Kartu Gerakan Maghrib Mengaji & galeri |
+| `assets/qris.jpg` | Kartu QRIS di layar Sedekah (NMID ID1026497570667) | Kartu QRIS |
 
 ## Deploy
 
