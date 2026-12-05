@@ -42,11 +42,16 @@ Foto diambil dari arsip kegiatan yayasan pada branch `muhjadkaf-foto` (30 foto a
 
 | File | Isi foto | Digunakan di |
 | --- | --- | --- |
-| `assets/santunan-mereka.jpg` | Kunjungan rumah: bingkisan diserahkan ke ibu dan anak berkebutuhan khusus | Kartu & detail Santunan Untuk Mereka |
+| `assets/santunan-mereka.jpg` | Kunjungan rumah: bingkisan merah diserahkan ke seorang ibu dan anaknya | Kartu & detail Santunan Untuk Mereka |
 | `assets/santunan-1.jpg` | Anak-anak membaca buku di tikar pada kegiatan pagi | Kartu Sedekah Subuh & galeri |
-| `assets/santunan-2.jpg` | Makan gratis Jumat Berkah di kolong flyover depan Rumah Makan Dewi Az Zahra | Kartu Jumat Berkah & galeri |
+| `assets/santunan-2.jpg` | Makan gratis Jumat Berkah di depan Rumah Makan Dewi Az Zahra | Kartu Jumat Berkah & galeri |
 | `assets/santunan-3.jpg` | Anak-anak mengaji bersama di Sekretariat YASCANAPENA | Kartu Gerakan Maghrib Mengaji & galeri |
+| `assets/kegiatan-hadrah.jpg` | Remaja yayasan berlatih hadrah dengan rebana di sekretariat, di bawah banner Gerakan Maghrib Mengaji | Galeri |
+| `assets/kegiatan-bingkisan.jpg` | Anak-anak menerima bingkisan merah dan kuning di halaman rumah warga pada malam hari | Galeri |
+| `assets/kegiatan-makan.jpg` | Anak-anak dan warga makan bersama di tikar depan Rumah Makan Dewi Az Zahra | Galeri |
 | `assets/qris.jpg` | Kartu QRIS di layar Sedekah (NMID ID1026497570667) | Kartu QRIS |
+
+Narasi tiap program hanya menyebut hal yang terlihat di foto atau yang memang tercatat di poster kegiatan (misalnya banner “Gerakan Maghrib Mengaji” dan “1 piring nasi = 1 senyum”). Nama penerima manfaat tidak dicantumkan.
 
 ## Deploy
 

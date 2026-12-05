@@ -4,7 +4,7 @@ const campaigns = [
     category: "Santunan Yatim",
     title: "Santunan Untuk Mereka",
     summary: "Amanahmu sudah sampai ke tangan yang tepat. Santunanmu membuat mereka tersenyum.",
-    body: "Amanahmu kami antar sendiri, dari pintu ke pintu. Saat tim berkunjung ke rumah Siti Maemunah di Pegambiran, bingkisan merah berisi kebutuhan pokok kami serahkan untuk anaknya yang berkebutuhan khusus — ditemani senyum dan doa sang ibu yang tak pernah putus. Tidak ada perantara dan tidak ada potongan: setiap amplop, bingkisan, dan bantuan pendidikan sampai ke tangan anak yatim serta keluarga dhuafa binaan Yayasan Canapena di Kota Cirebon.",
+    body: "Amanahmu kami antar sendiri, dari pintu ke pintu. Tim Canapena berkunjung ke rumah salah satu keluarga binaan di Pegambiran dan menyerahkan bingkisan untuk anak-anak di rumah tersebut. Kunjungan seperti ini menjadi cara kami memastikan bantuan benar-benar sampai, sekaligus menjaga silaturahmi dengan keluarga penerima. Setiap amplop, bingkisan, dan bantuan pendidikan disalurkan untuk anak yatim serta keluarga dhuafa binaan Yayasan Canapena di Kota Cirebon.",
     quote: "Menyantuni yatim, dekat dengan Rasulullah di surga. Amin, moga apa yang kita berikan bermanfaat bagi penerima dan juga bagi para donasi.",
     image: "assets/santunan-mereka.jpg"
   },
@@ -13,7 +13,7 @@ const campaigns = [
     category: "Sedekah Subuh",
     title: "Dahsyatnya Sedekah Subuh",
     summary: "Mari berbagi keberkahan di hari yang mulia ini.",
-    body: "Pagi adalah waktu paling ringan untuk berbagi. Dari sedekah subuh yang terkumpul, kami menyiapkan buku, alat tulis, dan bekal untuk kegiatan literasi pagi bersama adik-adik di Pegambiran — mereka datang sendiri, duduk di tikar, membuka buku bergambar, lalu belajar mengaji bersama pendamping yayasan. Sedekah kecil di pagi hari menjadi cahaya besar bagi anak-anak yang membutuhkan. Salurkan sedekah Anda melalui rekening resmi Bank BJB Yayasan Canapena atau QRIS, lalu konfirmasi melalui WhatsApp tim kami.",
+    body: "Pagi adalah waktu paling ringan untuk berbagi. Dari sedekah subuh yang terkumpul, kami menyiapkan buku bacaan untuk kegiatan literasi pagi bersama adik-adik di Pegambiran — mereka datang sendiri, duduk di tikar, dan membuka buku bersama pendamping yayasan. Sedekah kecil di pagi hari menjadi cahaya besar bagi anak-anak yang membutuhkan. Salurkan sedekah Anda melalui rekening resmi Bank BJB Yayasan Canapena atau QRIS, lalu konfirmasi melalui WhatsApp tim kami.",
     quote: "Mari berbagi keberkahan di hari yang mulia ini.",
     image: "assets/santunan-1.jpg"
   },
@@ -22,7 +22,7 @@ const campaigns = [
     category: "Jumat Berkah",
     title: "Jumat Berkah, Hadirkan Senyum, Tumbuhkan Harapan",
     summary: "Sedikit kepedulian dari kita, bisa menjadi harapan besar bagi mereka.",
-    body: "Setiap Jumat, dapur Rumah Makan Dewi Az Zahra memasak untuk adik-adik yatim dan kaum dhuafa. Tikar digelar di kolong flyover, satu per satu piring nasi hangat disajikan — 1 piring nasi berarti 1 senyum mereka. Setelah makan, anak-anak diajak Maghrib Mengaji di sekretariat yayasan. Bantuan Anda menjadi nasi, lauk, dan rasa aman yang datang setiap pekan tanpa menunggu diminta. Hadirkan senyum mereka dan tumbuhkan harapan baru lewat kepedulian yang sederhana namun terus berlanjut.",
+    body: "Pada program Jumat Berkah, adik-adik yatim dan kaum dhuafa diajak makan bersama di depan Rumah Makan Dewi Az Zahra. Tikar digelar, satu per satu piring nasi hangat disajikan — 1 piring nasi berarti 1 senyum mereka. Setelah makan, anak-anak melanjutkan kegiatan Maghrib Mengaji di sekretariat yayasan. Bantuan Anda menjadi nasi, lauk, dan rasa aman yang datang setiap pekan tanpa menunggu diminta. Hadirkan senyum mereka dan tumbuhkan harapan baru lewat kepedulian yang sederhana namun terus berlanjut.",
     quote: "#JumatBerkah #PeduliYatim #Canapena #PeduliDanTerpercaya",
     image: "assets/santunan-2.jpg"
   },
@@ -31,7 +31,7 @@ const campaigns = [
     category: "Pendidikan",
     title: "Gerakan Maghrib Mengaji",
     summary: "Program utama yayasan: mengaji bersama selepas Maghrib untuk anak dan keluarga.",
-    body: "Selepas Maghrib, ruang Sekretariat YASCANAPENA di Pegambiran berubah menjadi kelas mengaji. Anak-anak datang membawa buku, duduk melingkar, dan bergantian membaca Al-Qur'an didampingi ustadzah; di teras, remaja yayasan berlatih hadrah untuk mengiringi kegiatan. Dukungan Anda membantu menyediakan tempat, buku, alat, dan konsumsi bagi peserta, serta pendampingan berkelanjutan bagi anak-anak yatim binaan kami.",
+    body: "Selepas Maghrib, ruang Sekretariat YASCANAPENA di Pegambiran berubah menjadi kelas mengaji. Anak-anak datang membawa buku, duduk melingkar, dan bergantian membaca Al-Qur'an bersama pendamping yayasan, sementara para remaja berlatih hadrah dengan rebana. Dukungan Anda membantu menyediakan tempat, buku, alat, dan konsumsi bagi peserta, serta pendampingan berkelanjutan bagi anak-anak yatim binaan kami.",
     quote: "Mengaji, berbagi, dan saling menjaga.",
     image: "assets/santunan-3.jpg"
   }
