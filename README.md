@@ -47,6 +47,7 @@ Simpan file berikut di folder `assets/` lalu push ke `main` agar foto tampil oto
 | `assets/santunan-1.jpg` | Galeri / foto campaign Sedekah Subuh |
 | `assets/santunan-2.jpg` | Galeri / foto Jumat Berkah |
 | `assets/santunan-3.jpg` | Galeri / foto Gerakan Maghrib Mengaji |
+| `assets/qris.jpg` | Kartu QRIS di layar Sedekah (NMID ID1026497570667) |
 
 ## Deploy
 
