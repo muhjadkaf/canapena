@@ -263,3 +263,10 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .rab-row span:first-child { font-weight: 600; color: var(--brand); }
 .rab-total { font-size: .82rem; font-weight: 700; color: var(--brand); padding: 8px 10px; background: #f0f7f2; border-radius: 10px; }
 .rab-empty { font-size: .82rem; color: var(--muted); }
+
+.detail-milestones { display: grid; gap: 6px; margin: 10px 0 14px; }
+.milestone-list { display: grid; gap: 6px; }
+.milestone-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; font-size: .82rem; }
+.milestone-row.done { background: #f0f7f2; }
+.milestone-mark { font-weight: 700; color: var(--brand); width: 18px; text-align: center; }
+.milestone-empty { font-size: .82rem; color: var(--muted); }

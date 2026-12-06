@@ -1,4 +1,4 @@
-const campaigns = [
+const fallbackCampaigns = [
   {
     id: "santunan",
     category: "Santunan Yatim",
@@ -37,6 +37,7 @@ const campaigns = [
   }
 ];
 
+let campaigns = [...fallbackCampaigns];
 const SARANG_API = "https://sarang-semut-webapp-p35x0b.freebuff.site";
 const sarangProjects = [];
 let currentCampaignId = null;
@@ -51,27 +52,27 @@ async function loadSarangCampaigns() {
     const items = Array.isArray(payload.items) ? payload.items : [];
     sarangProjects.length = 0;
     sarangProjects.push(...items);
-    for (const project of items) {
-      const id = `sarang-${project.id}`;
-      if (campaigns.some((item) => item.id === id)) continue;
+    const dynamic = items.map((project) => {
       const target = Number(project.funding_target || project.budget_total || 0);
       const raised = Number(project.funding_raised || 0);
       const pct = target > 0 ? Math.min(100, Math.round((raised / target) * 100)) : 0;
-      campaigns.push({
-        id,
+      return {
+        id: `sarang-${project.id}`,
         projectId: project.id,
-        category: "Crowdfunding",
+        category: project.project_type ? project.project_type.replace(/_/g, " ").toUpperCase() : "CROWDFUNDING",
         title: project.title || "Program Koloni Canapena",
         summary: project.description || `Target Rp ${target.toLocaleString("id-ID")}`,
         body: project.description || "Program ini dikelola Koloni Canapena melalui Sarang Semut.",
         quote: `Terkumpul Rp ${raised.toLocaleString("id-ID")} dari target Rp ${target.toLocaleString("id-ID")} (${pct}%).`,
         image: project.cover_image_url || "assets/santunan-mereka.jpg",
         rab: project.rab || [],
+        milestones: project.milestones || [],
         budgetTotal: Number(project.budget_total || 0),
         fundingTarget: Number(project.funding_target || 0),
         fundingRaised: Number(project.funding_raised || 0),
-      });
-    }
+      };
+    });
+    if (dynamic.length) campaigns = dynamic;
     renderCards();
   } catch {
     // Situs tetap menampilkan program statis bila API belum dapat dihubungi.
@@ -178,6 +179,21 @@ function renderRab(item) {
   container.innerHTML = html;
 }
 
+function renderMilestones(item) {
+  const container = document.getElementById("detailMilestones");
+  if (!container) return;
+  const milestones = Array.isArray(item?.milestones) ? item.milestones : [];
+  if (!milestones.length) {
+    container.innerHTML = '<p class="milestone-empty">Belum ada milestone untuk program ini.</p>';
+    return;
+  }
+  container.innerHTML = '<div class="milestone-list">' + milestones.map((milestone) => {
+    const title = milestone.title || milestone.name || "Milestone";
+    const done = milestone.status === "done" || milestone.done === true;
+    return `<div class="milestone-row ${done ? "done" : ""}"><span class="milestone-mark">${done ? "✓" : "○"}</span><span>${title}</span></div>`;
+  }).join("") + "</div>";
+}
+
 function openCampaign(id) {
   currentCampaignId = id;
   const item = campaigns.find((campaign) => campaign.id === id);
@@ -188,6 +204,7 @@ function openCampaign(id) {
   document.getElementById("detailBody").textContent = item.body;
   document.getElementById("detailQuote").textContent = item.quote;
   renderRab(item);
+  renderMilestones(item);
   document.getElementById("detailImage").src = item.image;
   document.getElementById("detailImage").style.display = "block";
   document.getElementById("detailBody").classList.remove("expanded");
