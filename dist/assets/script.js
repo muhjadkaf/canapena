@@ -66,7 +66,7 @@ async function loadSarangCampaigns() {
         body: project.description || "Program ini dikelola Koloni Canapena melalui Sarang Semut.",
         quote: `Terkumpul Rp ${raised.toLocaleString("id-ID")} dari target Rp ${target.toLocaleString("id-ID")} (${pct}%).`,
         image: project.cover_image_url || "assets/santunan-mereka.jpg",
-        rab: Array.isArray(project.rab) ? project.rab : (Array.isArray(project.rab_json) ? project.rab_json : []),
+        rab: project.rab || [],
         budgetTotal: Number(project.budget_total || 0),
         fundingTarget: Number(project.funding_target || 0),
         fundingRaised: Number(project.funding_raised || 0),
