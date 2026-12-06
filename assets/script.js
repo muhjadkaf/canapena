@@ -37,6 +37,43 @@ const campaigns = [
   }
 ];
 
+const SARANG_API = "https://sarang-semut-webapp-p35x0b.freebuff.site";
+const sarangProjects = [];
+let currentCampaignId = null;
+
+async function loadSarangCampaigns() {
+  try {
+    const res = await fetch(`${SARANG_API}/api/public/websites/canapena.lokal.or.id/projects`, {
+      headers: { accept: "application/json" }
+    });
+    if (!res.ok) return;
+    const payload = await res.json();
+    const items = Array.isArray(payload.items) ? payload.items : [];
+    sarangProjects.length = 0;
+    sarangProjects.push(...items);
+    for (const project of items) {
+      const id = `sarang-${project.id}`;
+      if (campaigns.some((item) => item.id === id)) continue;
+      const target = Number(project.funding_target || project.budget_total || 0);
+      const raised = Number(project.funding_raised || 0);
+      const pct = target > 0 ? Math.min(100, Math.round((raised / target) * 100)) : 0;
+      campaigns.push({
+        id,
+        projectId: project.id,
+        category: "Crowdfunding",
+        title: project.title || "Program Koloni Canapena",
+        summary: project.description || `Target Rp ${target.toLocaleString("id-ID")}`,
+        body: project.description || "Program ini dikelola Koloni Canapena melalui Sarang Semut.",
+        quote: `Terkumpul Rp ${raised.toLocaleString("id-ID")} dari target Rp ${target.toLocaleString("id-ID")} (${pct}%).`,
+        image: project.cover_image_url || "assets/santunan-mereka.jpg",
+      });
+    }
+    renderCards();
+  } catch {
+    // Situs tetap menampilkan program statis bila API belum dapat dihubungi.
+  }
+}
+
 const screenInfo = {
   "screen-beranda": ["Canapena", "Tunaikan sedekah dalam satu aplikasi"],
   "screen-program": ["Program & Campaign", "Pilih kepedulian yang dekat di hati Anda"],
@@ -106,6 +143,7 @@ function showScreen(id) {
 }
 
 function openCampaign(id) {
+  currentCampaignId = id;
   const item = campaigns.find((campaign) => campaign.id === id);
   if (!item) return;
   document.getElementById("detailCategory").textContent = item.category;
@@ -195,7 +233,128 @@ function setupMisc() {
 }
 
 renderCards();
+loadSarangCampaigns();
 setupChips();
 setupBanner();
 setupDelegatedClicks();
 setupMisc();
+
+function openDonationModal(projectId) {
+  const modal = document.getElementById("donationModal");
+  const select = document.getElementById("donationProject");
+  if (!modal || !select) return;
+  select.innerHTML = "";
+  if (!sarangProjects.length) {
+    const option = document.createElement("option");
+    option.value = "";
+    option.textContent = "Belum ada program donasi aktif";
+    select.appendChild(option);
+    select.disabled = true;
+  } else {
+    select.disabled = false;
+    for (const project of sarangProjects) {
+      const option = document.createElement("option");
+      option.value = String(project.id);
+      option.textContent = project.title || `Program ${project.id}`;
+      select.appendChild(option);
+    }
+    if (projectId) {
+      const matched = sarangProjects.find((project) => Number(project.id) === Number(projectId));
+      if (matched) select.value = String(matched.id);
+    }
+  }
+  const status = document.getElementById("donationStatus");
+  if (status) { status.textContent = ""; status.className = "form-status"; }
+  modal.hidden = false;
+}
+
+function closeDonationModal() {
+  const modal = document.getElementById("donationModal");
+  if (modal) modal.hidden = true;
+}
+
+function readFileAsBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = String(reader.result || "");
+      const comma = result.indexOf(",");
+      resolve(comma >= 0 ? result.slice(comma + 1) : result);
+    };
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(file);
+  });
+}
+
+async function submitDonation(event) {
+  event.preventDefault();
+  const status = document.getElementById("donationStatus");
+  const button = document.getElementById("submitDonationBtn");
+  const project = document.getElementById("donationProject");
+  const amount = document.getElementById("donationAmount");
+  const name = document.getElementById("donationName");
+  const fileInput = document.getElementById("donationProof");
+  const file = fileInput?.files?.[0];
+  if (!file) {
+    if (status) { status.textContent = "Bukti transfer wajib diunggah."; status.className = "form-status error"; }
+    return;
+  }
+  if (file.size > 5 * 1024 * 1024) {
+    if (status) { status.textContent = "Ukuran bukti maksimal 5 MB."; status.className = "form-status error"; }
+    return;
+  }
+  if (button) button.disabled = true;
+  if (status) { status.textContent = "Mengirim donasi..."; status.className = "form-status"; }
+  try {
+    const proof = await readFileAsBase64(file);
+    const payload = {
+      project_id: Number(project.value),
+      amount: Number(amount.value),
+      donor_name: name.value.trim(),
+      donor_email: document.getElementById("donationEmail").value.trim(),
+      donor_phone: document.getElementById("donationPhone").value.trim(),
+      is_anonymous: document.getElementById("donationAnonymous").checked,
+      transfer_ref: document.getElementById("donationRef").value.trim(),
+      message: document.getElementById("donationMessage").value.trim(),
+      proof,
+      proof_name: file.name,
+      proof_type: file.type,
+      external_ref: `web-${Date.now()}-${Math.random().toString(36).slice(2)}`
+    };
+    const response = await fetch(`${SARANG_API}/api/public/websites/canapena.lokal.or.id/donations`, {
+      method: "POST",
+      headers: { "content-type": "application/json", accept: "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      throw new Error(result.detail || result.title || "Donasi belum dapat dicatat.");
+    }
+    if (status) {
+      status.textContent = `Donasi ${result.donation?.name || ""} tercatat. Tim Canapena akan memverifikasi bukti transfer Anda.`;
+      status.className = "form-status success";
+    }
+    document.getElementById("donationForm")?.reset();
+  } catch (error) {
+    if (status) {
+      status.textContent = error.message || "Donasi gagal dikirim.";
+      status.className = "form-status error";
+    }
+  } finally {
+    if (button) button.disabled = false;
+  }
+}
+
+function setupDonation() {
+  document.getElementById("openDonationFromDetail")?.addEventListener("click", () => {
+    const campaign = campaigns.find((item) => item.id === currentCampaignId);
+    openDonationModal(campaign?.projectId);
+  });
+  document.getElementById("closeDonationBtn")?.addEventListener("click", closeDonationModal);
+  document.getElementById("donationModal")?.addEventListener("click", (event) => {
+    if (event.target.id === "donationModal") closeDonationModal();
+  });
+  document.getElementById("donationForm")?.addEventListener("submit", submitDonation);
+}
+
+setupDonation();

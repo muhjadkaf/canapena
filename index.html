@@ -264,6 +264,7 @@
           <button type="button" class="text-link" id="readMoreBtn">Baca Selengkapnya</button>
           <blockquote id="detailQuote"></blockquote>
           <div class="detail-bank"><span>Bank BJB · 0151.8092.94100</span><strong>a.n. YASCANAPENA</strong></div>
+          <button type="button" class="primary-btn" id="openDonationFromDetail" style="margin-top:16px">Donasi untuk program ini</button>
         </div>
         <div class="detail-cta">
           <button class="primary-btn" type="button" data-go="screen-sedekah">Sedekah Sekarang</button>
@@ -285,6 +286,46 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Profil</span>
       </button>
     </nav>
+  </div>
+</div>
+<div class="modal" id="donationModal" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2>Donasi Program</h2>
+      <button type="button" class="modal-close" id="closeDonationBtn" aria-label="Tutup">×</button>
+    </div>
+    <form id="donationForm">
+      <label>Program donasi
+        <select id="donationProject" required></select>
+      </label>
+      <label>Nominal (Rp)
+        <input id="donationAmount" type="number" min="1000" step="1000" required>
+      </label>
+      <label>Nama donatur
+        <input id="donationName" type="text" maxlength="120" required>
+      </label>
+      <label>Email (opsional)
+        <input id="donationEmail" type="email" maxlength="120">
+      </label>
+      <label>WhatsApp (opsional)
+        <input id="donationPhone" type="tel" maxlength="40">
+      </label>
+      <label>Referensi transfer (opsional)
+        <input id="donationRef" type="text" maxlength="120">
+      </label>
+      <label>Pesan (opsional)
+        <textarea id="donationMessage" rows="3" maxlength="2000"></textarea>
+      </label>
+      <label>Bukti transfer (JPG/PNG/WEBP/PDF, maks 5 MB)
+        <input id="donationProof" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required>
+      </label>
+      <label class="checkbox-row">
+        <input id="donationAnonymous" type="checkbox">
+        Tampilkan sebagai Hamba Allah
+      </label>
+      <button class="primary-btn" type="submit" id="submitDonationBtn">Kirim Donasi</button>
+      <p class="form-status" id="donationStatus"></p>
+    </form>
   </div>
 </div>
 <script src="assets/script.js" defer></script>

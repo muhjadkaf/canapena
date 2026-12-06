@@ -241,3 +241,18 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
   .bank-number { font-size: 1.4rem; }
   .nav-item { font-size: .62rem; }
 }
+
+.modal { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 16px; background: rgba(0, 0, 0, .55); }
+.modal[hidden] { display: none; }
+.modal-card { width: 100%; max-width: 460px; max-height: 90vh; overflow: auto; background: #fff; border-radius: 16px; padding: 18px; box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+.modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.modal-head h2 { color: var(--brand); font-size: 1.1rem; }
+.modal-close { border: 0; background: var(--bg); width: 34px; height: 34px; border-radius: 50%; font-size: 1.3rem; line-height: 1; }
+#donationForm { display: grid; gap: 12px; }
+#donationForm label { display: grid; gap: 6px; font-size: .82rem; font-weight: 600; color: var(--brand); }
+#donationForm input, #donationForm select, #donationForm textarea { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font: inherit; color: var(--ink); background: #fff; }
+.checkbox-row { display: flex !important; align-items: center; gap: 8px; grid-template-columns: auto 1fr; }
+.checkbox-row input { width: 18px; height: 18px; }
+.form-status { font-size: .82rem; color: var(--muted); min-height: 1.2em; }
+.form-status.error { color: #B00020; }
+.form-status.success { color: var(--green); }
