@@ -256,3 +256,10 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .form-status { font-size: .82rem; color: var(--muted); min-height: 1.2em; }
 .form-status.error { color: #B00020; }
 .form-status.success { color: var(--green); }
+
+.detail-rab { display: grid; gap: 8px; margin: 10px 0 14px; }
+.rab-list { display: grid; gap: 6px; }
+.rab-row { display: flex; justify-content: space-between; gap: 10px; padding: 8px 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; font-size: .82rem; }
+.rab-row span:first-child { font-weight: 600; color: var(--brand); }
+.rab-total { font-size: .82rem; font-weight: 700; color: var(--brand); padding: 8px 10px; background: #f0f7f2; border-radius: 10px; }
+.rab-empty { font-size: .82rem; color: var(--muted); }

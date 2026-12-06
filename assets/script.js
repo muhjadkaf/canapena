@@ -66,6 +66,10 @@ async function loadSarangCampaigns() {
         body: project.description || "Program ini dikelola Koloni Canapena melalui Sarang Semut.",
         quote: `Terkumpul Rp ${raised.toLocaleString("id-ID")} dari target Rp ${target.toLocaleString("id-ID")} (${pct}%).`,
         image: project.cover_image_url || "assets/santunan-mereka.jpg",
+        rab: Array.isArray(project.rab) ? project.rab : (Array.isArray(project.rab_json) ? project.rab_json : []),
+        budgetTotal: Number(project.budget_total || 0),
+        fundingTarget: Number(project.funding_target || 0),
+        fundingRaised: Number(project.funding_raised || 0),
       });
     }
     renderCards();
@@ -142,6 +146,38 @@ function showScreen(id) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+function formatRupiah(value) {
+  return `Rp ${Number(value || 0).toLocaleString("id-ID")}`;
+}
+
+function renderRab(item) {
+  const container = document.getElementById("detailRab");
+  if (!container) return;
+  const rows = Array.isArray(item?.rab) ? item.rab : [];
+  const budgetTotal = Number(item?.budgetTotal || 0);
+  const fundingTarget = Number(item?.fundingTarget || 0);
+  const fundingRaised = Number(item?.fundingRaised || 0);
+  const target = fundingTarget || budgetTotal;
+  const pct = target > 0 ? Math.min(100, Math.round((fundingRaised / target) * 100)) : 0;
+  let html = "";
+  if (rows.length) {
+    html += '<div class="rab-list">';
+    for (const row of rows) {
+      const qty = Number(row.qty || 0);
+      const unit = Number(row.unit_cost || 0);
+      const subtotal = qty * unit;
+      html += `<div class="rab-row"><span>${row.name || "Item"}</span><span>${qty} × ${formatRupiah(unit)} = ${formatRupiah(subtotal)}</span></div>`;
+    }
+    html += "</div>";
+  } else {
+    html += '<p class="rab-empty">Belum ada rincian RAB untuk program ini.</p>';
+  }
+  if (budgetTotal > 0 || target > 0) {
+    html += `<div class="rab-total">Total RAB: ${formatRupiah(budgetTotal || target)} · Target: ${formatRupiah(target)} · Terkumpul: ${formatRupiah(fundingRaised)} (${pct}%)</div>`;
+  }
+  container.innerHTML = html;
+}
+
 function openCampaign(id) {
   currentCampaignId = id;
   const item = campaigns.find((campaign) => campaign.id === id);
@@ -151,6 +187,7 @@ function openCampaign(id) {
   document.getElementById("detailSummary").textContent = item.summary;
   document.getElementById("detailBody").textContent = item.body;
   document.getElementById("detailQuote").textContent = item.quote;
+  renderRab(item);
   document.getElementById("detailImage").src = item.image;
   document.getElementById("detailImage").style.display = "block";
   document.getElementById("detailBody").classList.remove("expanded");
